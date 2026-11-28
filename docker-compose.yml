@@ -1,0 +1,16 @@
+services:
+  art-asset-mcp:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      SKETCHFAB_API_TOKEN: ${SKETCHFAB_API_TOKEN:-}
+      ART_ASSET_ALLOWED_HOSTS: ${ART_ASSET_ALLOWED_HOSTS:-}
+    read_only: true
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 100
+    mem_limit: 512m
+    cpus: 1.0
+    restart: unless-stopped
